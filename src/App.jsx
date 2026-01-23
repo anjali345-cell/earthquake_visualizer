@@ -5,10 +5,10 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 
 const USGS_URL =
-  "[https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson)";
+  "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
 
 const earthquakeIcon = new L.Icon({
-  iconUrl: "[https://cdn-icons-png.flaticon.com/512/684/684908.png](https://cdn-icons-png.flaticon.com/512/684/684908.png)",
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/684/684908.png",
   iconSize: [25, 25],
 });
 
@@ -41,12 +41,24 @@ export default function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+  const fetchData = () => {
     fetch(USGS_URL)
       .then((res) => res.json())
-      .then((json) => setData(json))
+      .then((json) => {
+        setData(json);
+        setError(null);
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  }, []);
+  };
+
+  fetchData(); // initial load
+
+  const interval = setInterval(fetchData, 60000); // refresh every 60s
+
+  return () => clearInterval(interval);
+}, []);
+
 
   const filtered = data?.features.filter((f) => {
     const mag = f.properties.mag ?? 0;
@@ -59,8 +71,6 @@ export default function App() {
 
   return (<div className="flex flex-col h-screen bg-gray-50 text-slate-900"> <header className="p-4 bg-gradient-to-r from-cyan-600 to-blue-500 text-white"> <h1 className="text-xl font-semibold">Earthquake Visualizer</h1> <p className="text-sm opacity-90">
     Recent earthquakes (last 24 hours) — USGS data </p> </header>
-
-    ```
     <main className="flex flex-1 min-h-0">
       <aside className="w-80 p-4 bg-white border-r border-gray-200 flex flex-col gap-4">
         <div>

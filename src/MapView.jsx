@@ -3,14 +3,14 @@ import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 
 function magToRadius(mag) {
-  return Math.max(2, mag * 2)
+    return Math.max(2, mag * 2)
 }
 
 function magToColor(mag) {
-  if (mag >= 5) return '#b91c1c'
-  if (mag >= 4) return '#dc2626'
-  if (mag >= 3) return '#f87171'
-  return '#fca5a5'
+    if (mag >= 5) return '#b91c1c'
+    if (mag >= 4) return '#dc2626'
+    if (mag >= 3) return '#f87171'
+    return '#fca5a5'
 }
 
 
@@ -26,11 +26,10 @@ export default function MapView({ events }) {
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
 
-
             {events.map((e) => {
                 const [lng, lat, depth] = e.geometry.coordinates
                 const mag = e.properties.mag ?? 0
-                const time = new Date(e.properties.time)
+                const time = new Date(e.properties.time) 
 
 
                 return (
@@ -48,6 +47,7 @@ export default function MapView({ events }) {
                                 <div>Time: {time.toUTCString()}</div>
                                 <a href={e.properties.url} target="_blank" className="text-cyan-600 underline">Details</a>
                             </div>
+                            
                         </Popup>
                     </CircleMarker>
                 )
